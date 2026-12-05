@@ -129,6 +129,26 @@ const { html } = await render('emails/welcome.vue', {
 Props that aren't declared with `defineProps()` fall through as HTML attributes on the template's root element, so make sure to declare every prop you pass.
 ::
 
+### HTML entities {#props-entities}
+
+Strings that you output with `{{ }}` or bind to an attribute are treated as HTML text: any HTML entities in them are decoded, while HTML tags are still escaped.
+
+This means you can pass strings that already use entities, like content from a CMS, and they'll render as intended:
+
+```ts [send.ts]
+const { html } = await render('emails/welcome.vue', {
+  props: { name: 'Ben &amp; Jerry&#8217;s', plan: 'Pro&nbsp;Plus' },
+})
+```
+
+The email will read "Hi Ben & Jerry’s, you're on the Pro Plus plan.", with a non-breaking space in "Pro Plus".
+
+This applies to any string, whether it comes from props or from `<script setup>`.
+
+::callout{type="warning"}
+Because entities are decoded, a URL like `javascript&colon;alert(1)` becomes a working `javascript:` link when bound to an `href`. If your templates output untrusted URLs, make sure to validate them _after_ decoding their entities.
+::
+
 ### Preview props {#preview-props}
 
 Nothing passes props to your templates in the [dev server](/docs/development/local), so required props will be `undefined` there.
