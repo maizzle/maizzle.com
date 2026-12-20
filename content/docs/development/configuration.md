@@ -517,6 +517,10 @@ Scope Tailwind's `@source` scanner to each template's import closure (the templa
 
 This makes builds significantly faster on large projects, and prevents classes from unrelated templates leaking into a template's CSS.
 
+::callout{type="info"}
+If your `<style>` tag imports Tailwind through your own stylesheet, add `source(none)` to the Tailwind import in that file, see [Custom layout](/docs/components/layout#custom-layout).
+::
+
 Set it to `false` to restore whole-project scanning, for example when you keep class names in files that Maizzle can't trace through imports:
 
 ```ts [maizzle.config.ts]
