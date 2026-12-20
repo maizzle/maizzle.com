@@ -491,6 +491,10 @@ Anything declared under `@theme` becomes a utility (`text-brand`, `bg-brand-dark
 
 Instead, use a `<Html>`/`<Head>`/`<Body>`/`<Tailwind>` structure like above, or create your own Layout component if you want to define custom tokens in a template.
 
+::callout{type="info"}
+To share tokens between templates, keep them in your `tailwind.css` and import it from a [custom layout](/docs/components/layout#custom-layout).
+::
+
 ### Override defaults
 
 Use the same token names as Tailwind's defaults to override them. For example, redefine the default `sans` font or the `slate` palette:
